@@ -1,17 +1,51 @@
 ---
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import HeroSection from '@/components/HeroSection.astro';
+import AboutSection from '@/components/AboutSection.astro';
+import SkillsSection from '@/components/SkillsSection.astro';
+import PortfolioSection from '@/components/PortfolioSection.astro';
+import ProcessSection from '@/components/ProcessSection.astro';
+import TestimonialsSection from '@/components/TestimonialsSection.astro';
+import BlogSection from '@/components/BlogSection.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import ContactSection from '@/components/ContactSection.astro';
+import Footer from '@/components/Footer.astro';
+import ProductCatalog from '@/components/react/ProductCatalog';
+import MiniCart from '@/components/react/MiniCart';
+import CheckoutOverlay from '@/components/react/CheckoutOverlay';
 
+// Data fetching in the server layer (Astro frontmatter)
+import { productRepository } from '@/infrastructure/container';
+const products = await productRepository.getAll();
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <Header />
+  <HeroSection />
+  <AboutSection />
+  <SkillsSection />
+
+  <!-- Shop Section -->
+  <section id="shop">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-idx">03 / SHOP</span>
+        <h2 class="section-title">Tienda —<br />sistemas <em>listos</em>.</h2>
+      </div>
+      <ProductCatalog products={products} client:load />
+    </div>
+  </section>
+
+  <PortfolioSection />
+  <ProcessSection />
+  <TestimonialsSection />
+  <BlogSection />
+  <FaqSection />
+  <ContactSection />
+  <Footer />
+
+  <!-- React Islands (floating/overlay) -->
+  <MiniCart client:load />
+  <CheckoutOverlay client:load />
+</Layout>

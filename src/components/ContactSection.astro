@@ -1,0 +1,61 @@
+---
+---
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-idx">09 / CONTACTO</span>
+      <h2 class="section-title">Empecemos<br />a <em>escribir</em>.</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>La mejor manera de conocer mi trabajo es <em>contratarlo</em>.</h3>
+        <ul class="contact-list">
+          <li><span class="lbl">Email</span><span class="val">hola@system-failed.dev</span></li>
+          <li><span class="lbl">Calendar</span><span class="val">cal.com/mateoh</span></li>
+          <li><span class="lbl">Twitter</span><span class="val">@system_failed</span></li>
+          <li><span class="lbl">GitHub</span><span class="val">/mhrrr</span></li>
+          <li><span class="lbl">Respuesta típica</span><span class="val" style="color: var(--accent-2);">&lt; 12 horas</span></li>
+        </ul>
+      </div>
+
+      <form class="contact-form reveal" id="contact-form">
+        <div class="field"><label>Nombre</label><input type="text" required placeholder="Tu nombre completo" /></div>
+        <div class="field"><label>Email</label><input type="email" required placeholder="tu@email.com" /></div>
+        <div class="field">
+          <label>Tipo de proyecto</label>
+          <select required>
+            <option value="">Selecciona una opción</option>
+            <option>Producto de tienda</option>
+            <option>App móvil desde cero</option>
+            <option>Sitio / landing web</option>
+            <option>Consultoría técnica</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field"><label>Presupuesto estimado</label>
+          <select>
+            <option value="">—</option>
+            <option>&lt; $2k USD</option>
+            <option>$2k – $5k USD</option>
+            <option>$5k – $15k USD</option>
+            <option>$15k+ USD</option>
+          </select>
+        </div>
+        <div class="field"><label>Cuéntame</label><textarea required placeholder="El problema que quieres resolver, en tus palabras."></textarea></div>
+        <button type="submit" class="btn primary" style="width: 100%; justify-content: center;">
+          <span>Enviar mensaje</span><span class="arrow">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Gracias. Te escribo en menos de 12 horas.');
+    (e.target as HTMLFormElement).reset();
+  });
+</script>

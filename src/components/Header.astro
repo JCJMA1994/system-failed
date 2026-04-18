@@ -1,0 +1,24 @@
+---
+import CartBadge from '@/components/react/CartBadge';
+---
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark"></span>
+      <span><b>SYSTEM</b><span class="slash">/</span><b>FAILED</b></span>
+    </a>
+    <nav class="nav">
+      <a href="#about" data-idx="01">Perfil</a>
+      <a href="#skills" data-idx="02">Skills</a>
+      <a href="#shop" data-idx="03">Tienda</a>
+      <a href="#portfolio" data-idx="04">Work</a>
+      <a href="#process" data-idx="05">Proceso</a>
+      <a href="#blog" data-idx="06">Journal</a>
+      <a href="#contact" data-idx="07">Contacto</a>
+    </nav>
+    <div class="toolbar">
+      <CartBadge client:load />
+    </div>
+  </div>
+</header>

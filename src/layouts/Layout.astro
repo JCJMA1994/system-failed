@@ -1,0 +1,90 @@
+---
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'SYSTEM FAILED — Mobile & Web Developer',
+  description = 'Desarrollador mobile & web especializado en productos digitales de alta calidad. Diseño, código y contenido vendido como sistemas.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" />
+  <meta name="generator" content={Astro.generator} />
+
+  <!-- Bundler thumbnail template -->
+  <template id="__bundler_thumbnail" data-bg-color="#0a0908">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="800" fill="#0a0908"/>
+      <g transform="translate(420, 260)">
+        <rect x="0" y="0" width="360" height="280" fill="none" stroke="#c8864a" stroke-width="3"/>
+        <rect x="20" y="20" width="320" height="240" fill="#c8864a" opacity="0.08"/>
+        <path d="M 60 100 L 180 100 L 180 60 L 240 60 L 240 180 L 320 180 L 320 240 L 60 240 Z" fill="#c8864a"/>
+        <text x="180" y="340" font-family="Georgia, serif" font-size="36" font-style="italic" fill="#e7b47a" text-anchor="middle">system failed</text>
+      </g>
+    </svg>
+  </template>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=JetBrains+Mono:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <slot />
+
+  <!-- Scroll reveal observer -->
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            // Skill bars animation
+            if (
+              e.target.classList.contains('skills-wrap') ||
+              e.target.id === 'skills-grid'
+            ) {
+              e.target.querySelectorAll('.skill').forEach((s) => {
+                const el = s as HTMLElement;
+                const fill = el.querySelector('.skill-bar-fill') as HTMLElement;
+                if (fill) fill.style.width = el.dataset.level + '%';
+              });
+            }
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+    );
+
+    document.querySelectorAll('.reveal, .reveal-stagger').forEach((el) =>
+      observer.observe(el)
+    );
+
+    // Init skill bars already in view
+    setTimeout(() => {
+      document.querySelectorAll('.skill').forEach((s) => {
+        const el = s as HTMLElement;
+        const fill = el.querySelector('.skill-bar-fill') as HTMLElement;
+        if (fill && el.getBoundingClientRect().top < window.innerHeight) {
+          fill.style.width = el.dataset.level + '%';
+        }
+      });
+    }, 300);
+  </script>
+</body>
+</html>
